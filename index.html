@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="header">
+      <h1>To-Do List</h1>
+      <p id="taskSummary">0 tasks remaining</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="tabs">
+      <button class="tab active" id="tabAll" onclick="setFilter('all')">All</button>
+      <button class="tab" id="tabActive" onclick="setFilter('active')">Active</button>
+      <button class="tab" id="tabDone" onclick="setFilter('done')">Done</button>
+    </div>
+
+    <!-- Add Task -->
+    <div class="add-row">
+      <input type="text" id="taskInput" placeholder="Add a new task..." onkeydown="handleKey(event)" />
+      <select id="prioritySelect">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button class="add-btn" onclick="addTask()">Add</button>
+    </div>
+
+    <!-- Task List -->
+    <div id="taskList"></div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span id="doneCount">0 completed</span>
+      <button class="clear-done" onclick="clearDone()">Remove completed</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
